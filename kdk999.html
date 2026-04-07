@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KDKCE – Karmavir Dadasaheb Kannamwar College of Engineering, Nagpur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep: #0d1f3c;
+    --blue: #1a3a6b;
+    --accent: #c8922a;
+    --gold: #e8a830;
+    --light-gold: #f5d080;
+    --white: #f8f4ee;
+    --off-white: #ede8df;
+    --text: #2a1f0f;
+    --muted: #6b5e4e;
+    --chat-bg: #0a1628;
+    --chat-user: #1a3a6b;
+    --chat-bot: #1e2d4a;
+    --chat-accent: #c8922a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    background: var(--navy);
+    color: #adc1e0;
+    font-size: 0.78rem;
+    padding: 6px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.03em;
+  }
+  .topbar a { color: var(--gold); text-decoration: none; }
+  .topbar .accred { display: flex; gap: 16px; }
+  .accred-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, var(--deep) 0%, var(--blue) 100%);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 3px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,146,42,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .logo-circle {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--navy);
+    flex-shrink: 0;
+    box-shadow: 0 4px 24px rgba(200,146,42,0.35);
+    letter-spacing: -1px;
+  }
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .header-text p {
+    color: var(--light-gold);
+    font-size: 0.82rem;
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+  .header-right {
+    margin-left: auto;
+    text-align: right;
+  }
+  .header-right .contact-info {
+    color: #adc1e0;
+    font-size: 0.8rem;
+    line-height: 1.8;
+  }
+  .header-right .contact-info strong { color: var(--gold); }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--accent);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  nav a {
+    color: var(--navy);
+    text-decoration: none;
+    padding: 13px 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover { background: rgba(0,0,0,0.15); }
+  nav a.active { background: var(--navy); color: var(--gold); }
+
+  /* ─── HERO SLIDER ─── */
+  .hero {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide.active { opacity: 1; }
+  .slide-1 { background: linear-gradient(135deg, #0a1628 0%, #1a3a6b 50%, #0d3060 100%); }
+  .slide-2 { background: linear-gradient(135deg, #1a0a05 0%, #5c2500 50%, #3a1500 100%); }
+  .slide-3 { background: linear-gradient(135deg, #030d1a 0%, #0a2040 50%, #1a3050 100%); }
+  .slide-content {
+    text-align: center;
+    color: var(--white);
+    z-index: 2;
+    padding: 20px;
+  }
+  .slide-content .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .slide-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .slide-content p {
+    font-size: 1rem;
+    color: #c0d4f0;
+    max-width: 600px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--navy);
+    padding: 12px 32px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+    margin: 4px;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 11px 28px;
+    border: 2px solid rgba(255,255,255,0.4);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s;
+    margin: 4px;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-geo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-geo::before {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 400px; height: 400px;
+    border: 60px solid rgba(200,146,42,0.07);
+    border-radius: 50%;
+  }
+  .hero-geo::after {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 350px; height: 350px;
+    border: 40px solid rgba(200,146,42,0.05);
+    border-radius: 50%;
+  }
+
+  .slide-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .dot.active { background: var(--gold); }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 2px solid var(--accent);
+  }
+  .stat-item {
+    padding: 24px 20px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-item .label {
+    color: #8aa0c0;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 40px;
+  }
+
+  /* ─── SECTION TITLES ─── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--navy);
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 48px; height: 3px;
+    background: var(--accent);
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-section {
+    background: #fff;
+    border: 1px solid #e8e0d4;
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+  }
+  .about-section p {
+    color: #3a2f22;
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+  }
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .highlight-icon {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  /* ─── PROGRAMS ─── */
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .program-card {
+    background: #fff;
+    border: 1px solid #e8e0d4;
+    border-left: 4px solid var(--accent);
+    padding: 20px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .program-card:hover { box-shadow: 0 8px 32px rgba(10,22,40,0.12); transform: translateY(-2px); }
+  .program-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .program-card .intake {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .program-card .year {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+  }
+
+  /* ─── PLACEMENTS ─── */
+  .placement-section {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 32px;
+    color: var(--white);
+  }
+  .placement-section .section-title { color: var(--white); }
+  .placement-section .section-title::after { background: var(--gold); }
+  .placement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .place-stat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,146,42,0.3);
+    padding: 20px 16px;
+    text-align: center;
+    border-radius: 2px;
+  }
+  .place-stat .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .place-stat .lbl { font-size: 0.75rem; color: #8aa0c0; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+  .recruiter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .recruiter-tag {
+    background: rgba(200,146,42,0.15);
+    border: 1px solid rgba(200,146,42,0.35);
+    color: var(--light-gold);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {}
+
+  .notice-board {
+    background: #fff;
+    border: 1px solid #e8e0d4;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .notice-header {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 14px 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .notice-item {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0e8dc;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .notice-item:hover { background: #fdf8f2; }
+  .notice-item:last-child { border-bottom: none; }
+  .notice-item .ni-title {
+    font-size: 0.83rem;
+    color: var(--navy);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .notice-item .ni-date {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+  .new-badge {
+    background: #d63031;
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 2px;
+    margin-left: 6px;
+    vertical-align: middle;
+    letter-spacing: 0.06em;
+  }
+
+  .quick-links {
+    background: var(--accent);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .ql-header {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 14px 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .ql-link {
+    display: block;
+    padding: 11px 20px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.83rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .ql-link:last-child { border-bottom: none; }
+  .ql-link:hover { background: rgba(0,0,0,0.1); }
+  .ql-link::before { content: '→  '; }
+
+  /* ─── FEE TABLE ─── */
+  .fee-section {
+    background: #fff;
+    border: 1px solid #e8e0d4;
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 32px;
+    overflow: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  thead th {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+  }
+  tbody tr:nth-child(even) { background: #faf5ef; }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #ede5d8;
+    color: var(--text);
+  }
+  .fee-nil { color: #27ae60; font-weight: 700; }
+
+  /* ─── DEPARTMENTS GRID ─── */
+  .dept-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .dept-card {
+    background: linear-gradient(135deg, var(--deep), var(--blue));
+    color: var(--white);
+    padding: 20px;
+    border-radius: 2px;
+    transition: transform 0.2s;
+    cursor: default;
+  }
+  .dept-card:hover { transform: scale(1.02); }
+  .dept-card .dept-name { font-weight: 600; font-size: 0.85rem; line-height: 1.4; }
+  .dept-card .dept-since {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--light-gold);
+    margin-top: 6px;
+  }
+
+  /* ─── SCHOLARSHIP ─── */
+  .scholarship-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .sc-item {
+    background: #fff;
+    border: 1px solid #e8e0d4;
+    border-left: 4px solid var(--gold);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sc-item .sc-name { font-weight: 600; color: var(--navy); font-size: 0.9rem; }
+  .sc-item .sc-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .sc-badge {
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    color: #8aa0c0;
+    padding: 48px 32px 24px;
+    margin-top: 0;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+  .footer-col p, .footer-col a {
+    font-size: 0.82rem;
+    line-height: 2;
+    color: #7a90b0;
+    text-decoration: none;
+    display: block;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+  }
+  .footer-bottom .copy { color: #5a7090; }
+
+  /* ─── CHATBOT ─── */
+  .chat-fab {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(200,146,42,0.45);
+    z-index: 1000;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    font-size: 1.6rem;
+  }
+  .chat-fab:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(200,146,42,0.55); }
+  .chat-fab .chat-badge {
+    position: absolute;
+    top: -4px; right: -4px;
+    width: 18px; height: 18px;
+    background: #d63031;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .chat-window {
+    position: fixed;
+    bottom: 108px;
+    right: 32px;
+    width: 380px;
+    height: 540px;
+    background: var(--chat-bg);
+    border-radius: 12px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid rgba(200,146,42,0.3);
+  }
+  .chat-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, var(--blue), var(--deep));
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(200,146,42,0.3);
+    flex-shrink: 0;
+  }
+  .chat-avatar {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .chat-header-text h3 {
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .chat-header-text p {
+    color: var(--light-gold);
+    font-size: 0.72rem;
+  }
+  .online-dot {
+    width: 8px; height: 8px;
+    background: #2ecc71;
+    border-radius: 50%;
+    margin-left: auto;
+    box-shadow: 0 0 6px #2ecc71;
+  }
+  .chat-close {
+    background: none;
+    border: none;
+    color: #8aa0c0;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 4px;
+    margin-left: 4px;
+    line-height: 1;
+  }
+  .chat-close:hover { color: var(--white); }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-behavior: smooth;
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+  .msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    animation: msgIn 0.3s ease;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg.bot {
+    background: var(--chat-bot);
+    color: #d0ddf0;
+    border-bottom-left-radius: 2px;
+    align-self: flex-start;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .msg.user {
+    background: var(--chat-user);
+    color: var(--white);
+    border-bottom-right-radius: 2px;
+    align-self: flex-end;
+  }
+  .msg strong { color: var(--light-gold); }
+  .msg ul { padding-left: 16px; margin-top: 4px; }
+  .msg li { margin-bottom: 2px; }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 16px 12px;
+    flex-shrink: 0;
+  }
+  .chip {
+    background: rgba(200,146,42,0.15);
+    border: 1px solid rgba(200,146,42,0.4);
+    color: var(--light-gold);
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .chip:hover { background: rgba(200,146,42,0.3); }
+
+  .chat-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    flex-shrink: 0;
+  }
+  .chat-input {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 9px 16px;
+    color: var(--white);
+    font-size: 0.83rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input::placeholder { color: #5a7090; }
+  .chat-input:focus { border-color: rgba(200,146,42,0.5); }
+  .chat-send {
+    width: 38px; height: 38px;
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    color: var(--navy);
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .chat-send:hover { background: var(--gold); }
+
+  .typing {
+    display: flex;
+    gap: 4px;
+    padding: 10px 14px;
+    background: var(--chat-bot);
+    border-radius: 10px;
+    border-bottom-left-radius: 2px;
+    align-self: flex-start;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .typing span {
+    width: 6px; height: 6px;
+    background: #5a7090;
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+  }
+
+  /* ─── SECTIONS VISIBILITY ─── */
+  .page-section { display: none; }
+  .page-section.visible { display: block; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .chat-window { width: 320px; right: 16px; }
+    nav a { padding: 12px 14px; font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>📍 Great Nag Road, Nandanvan, Nagpur – 440024 &nbsp;|&nbsp; 📞 <a href="tel:07122711400">0712-2711400</a> &nbsp;|&nbsp; <a href="mailto:info@kdkce.edu.in">info@kdkce.edu.in</a></div>
+  <div class="accred">
+    <span class="accred-badge">NAAC 'A'</span>
+    <span class="accred-badge">NBA</span>
+    <span class="accred-badge">AICTE</span>
+    <span class="accred-badge">AUTONOMOUS 2024-25</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-circle">KDK</div>
+  <div class="header-text">
+    <h1>Karmavir Dadasaheb Kannamwar College of Engineering</h1>
+    <p>Imparting Technical Education Since 1984 &nbsp;·&nbsp; Rashtrasant Tukadoji Maharaj Nagpur University</p>
+  </div>
+  <div class="header-right">
+    <div class="contact-info">
+      <strong>Principal:</strong> Dr. Valsson Varghese<br>
+      <strong>Managed by:</strong> BCYRC<br>
+      <a href="https://kdkce.edu.in" target="_blank">kdkce.edu.in</a>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="active" onclick="showSection('home', this)">Home</a>
+  <a onclick="showSection('about', this)">About</a>
+  <a onclick="showSection('academics', this)">Academics</a>
+  <a onclick="showSection('departments', this)">Departments</a>
+  <a onclick="showSection('faculty', this)">Faculty</a>
+  <a onclick="showSection('placements', this)">Placements</a>
+  <a onclick="showSection('fees', this)">Fee Structure</a>
+  <a onclick="showSection('scholarships', this)">Scholarships</a>
+  <a onclick="showSection('facilities', this)">Facilities</a>
+  <a onclick="showSection('contact', this)">Contact</a>
+</nav>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div id="section-home" class="page-section visible">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-geo"></div>
+    <div class="slide active slide-1">
+      <div class="slide-content">
+        <span class="tag">Autonomous Institute · Est. 1984</span>
+        <h2>Engineering Excellence<br>Since Four Decades</h2>
+        <p>NAAC 'A' Grade accredited autonomous institution offering world-class technical education in the heart of Nagpur.</p>
+        <a class="btn-primary" onclick="showSection('academics', document.querySelector('nav a:nth-child(3)'))">Explore Programs</a>
+        <a class="btn-outline" onclick="showSection('about', document.querySelector('nav a:nth-child(2)'))">Learn More</a>
+      </div>
+    </div>
+    <div class="slide slide-2">
+      <div class="slide-content">
+        <span class="tag">Placements 2022–23</span>
+        <h2>Shaping Careers,<br>Building Futures</h2>
+        <p>~410 offers, 10 LPA highest package. Top recruiters including TCS, Amazon, Accenture and more.</p>
+        <a class="btn-primary" onclick="showSection('placements', document.querySelector('nav a:nth-child(6)'))">View Placements</a>
+      </div>
+    </div>
+    <div class="slide slide-3">
+      <div class="slide-content">
+        <span class="tag">Fee Concessions Available</span>
+        <h2>Education for All<br>Backgrounds</h2>
+        <p>SC/ST nil fees, TFWS, OBC/EWS concessions and minority scholarships. Quality education accessible to everyone.</p>
+        <a class="btn-primary" onclick="showSection('scholarships', document.querySelector('nav a:nth-child(8)'))">Know Scholarships</a>
+        <a class="btn-outline" onclick="showSection('fees', document.querySelector('nav a:nth-child(7)'))">Fee Structure</a>
+      </div>
+    </div>
+    <div class="slide-dots">
+      <div class="dot active" onclick="goSlide(0)"></div>
+      <div class="dot" onclick="goSlide(1)"></div>
+      <div class="dot" onclick="goSlide(2)"></div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="num">40+</div><div class="label">Years of Excellence</div></div>
+    <div class="stat-item"><div class="num">8+</div><div class="label">UG Programs</div></div>
+    <div class="stat-item"><div class="num">70+</div><div class="label">Faculty Members</div></div>
+    <div class="stat-item"><div class="num">10 LPA</div><div class="label">Highest Package</div></div>
+  </div>
+
+  <main>
+    <div>
+      <!-- ABOUT SNIPPET -->
+      <div class="about-section">
+        <span class="section-label">Welcome to KDKCE</span>
+        <h2 class="section-title">About the College</h2>
+        <p>Karmavir Dadasaheb Kannamwar College of Engineering (KDKCE), established in 1984, is a premier engineering institution managed by the Backward Class Youth Relief Committee (BCYRC). Located in Nandanvan, Nagpur, the college is affiliated to Rashtrasant Tukadoji Maharaj Nagpur University and approved by AICTE and the Government of Maharashtra.</p>
+        <p>From the academic session 2024–25, KDKCE has achieved <strong>Autonomous Institute</strong> status, enabling it to design its own curriculum and examinations. Accredited with <strong>NAAC 'A' Grade</strong>, the college is committed to academic excellence, ethical development, and sustainable solutions for industry and society.</p>
+        <div class="about-highlights">
+          <div class="highlight-item"><div class="highlight-icon">🎓</div> NAAC 'A' Grade Accredited</div>
+          <div class="highlight-item"><div class="highlight-icon">⚙️</div> Autonomous from 2024–25</div>
+          <div class="highlight-item"><div class="highlight-icon">🏛️</div> AICTE & Govt. Approved</div>
+          <div class="highlight-item"><div class="highlight-icon">📚</div> NBA Accredited Programs</div>
+          <div class="highlight-item"><div class="highlight-icon">🤝</div> Managed by BCYRC</div>
+          <div class="highlight-item"><div class="highlight-icon">📍</div> Nagpur, Maharashtra</div>
+        </div>
+      </div>
+
+      <!-- PROGRAMS SNAPSHOT -->
+      <span class="section-label">Academic Offerings</span>
+      <h2 class="section-title">UG Programs</h2>
+      <div class="programs-grid">
+        <div class="program-card"><h4>Computer Science & Engineering</h4><div class="intake">Intake: 180</div><div class="year">Since 1998</div></div>
+        <div class="program-card"><h4>Artificial Intelligence & Data Science</h4><div class="intake">Intake: 90</div><div class="year">Since 2021</div></div>
+        <div class="program-card"><h4>Electronics & Telecommunication</h4><div class="intake">Intake: 90</div><div class="year">Since 1999</div></div>
+        <div class="program-card"><h4>Electrical Engineering</h4><div class="intake">Intake: 90</div><div class="year">Since 1984</div></div>
+        <div class="program-card"><h4>Mechanical Engineering</h4><div class="intake">Intake: 60</div><div class="year">Since 1984</div></div>
+        <div class="program-card"><h4>Civil Engineering</h4><div class="intake">Intake: 60</div><div class="year">Since 1984</div></div>
+      </div>
+
+      <!-- PLACEMENTS -->
+      <div class="placement-section">
+        <span class="section-label" style="color:#adc1e0">Placement Highlights</span>
+        <h2 class="section-title">Campus Placements</h2>
+        <div class="placement-grid">
+          <div class="place-stat"><div class="val">10 LPA</div><div class="lbl">Highest 2023</div></div>
+          <div class="place-stat"><div class="val">~70%</div><div class="lbl">Placement Rate</div></div>
+          <div class="place-stat"><div class="val">~410</div><div class="lbl">Offers 2022-23</div></div>
+        </div>
+        <div style="font-size:0.83rem;color:#8aa0c0;margin-bottom:12px;">Top Recruiters:</div>
+        <div class="recruiter-list">
+          <span class="recruiter-tag">TCS</span>
+          <span class="recruiter-tag">Amazon</span>
+          <span class="recruiter-tag">Accenture</span>
+          <span class="recruiter-tag">Honeywell</span>
+          <span class="recruiter-tag">Tech Mahindra</span>
+          <span class="recruiter-tag">Triveni Turbines</span>
+          <span class="recruiter-tag">Dhoot Transmission</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="notice-board">
+        <div class="notice-header">📢 Notice Board</div>
+        <div class="notice-item"><div class="ni-title">Admissions Open 2025–26 <span class="new-badge">NEW</span></div><div class="ni-date">Apr 2025</div></div>
+        <div class="notice-item"><div class="ni-title">Autonomous Status Effective from 2024–25</div><div class="ni-date">Mar 2025</div></div>
+        <div class="notice-item"><div class="ni-title">SPARK Technical & Cultural Fest Announcements <span class="new-badge">NEW</span></div><div class="ni-date">Feb 2025</div></div>
+        <div class="notice-item"><div class="ni-title">MahaDBT Scholarship Applications Open</div><div class="ni-date">Jan 2025</div></div>
+        <div class="notice-item"><div class="ni-title">Placement Drive – TCS Campus Recruitment</div><div class="ni-date">Dec 2024</div></div>
+        <div class="notice-item"><div class="ni-title">Green Tech & Smart Cities Conference</div><div class="ni-date">Nov 2024</div></div>
+      </div>
+
+      <div class="quick-links">
+        <div class="ql-header">Quick Links</div>
+        <a class="ql-link" onclick="showSection('fees', document.querySelector('nav a:nth-child(7)'))">Fee Structure 2025–26</a>
+        <a class="ql-link" onclick="showSection('scholarships', document.querySelector('nav a:nth-child(8)'))">Scholarships & MahaDBT</a>
+        <a class="ql-link" onclick="showSection('academics', document.querySelector('nav a:nth-child(3)'))">Academic Programs</a>
+        <a class="ql-link" onclick="showSection('placements', document.querySelector('nav a:nth-child(6)'))">Placement Records</a>
+        <a class="ql-link" onclick="showSection('faculty', document.querySelector('nav a:nth-child(5)'))">Faculty Directory</a>
+        <a class="ql-link" onclick="showSection('contact', document.querySelector('nav a:nth-child(10)'))">Contact & Location</a>
+      </div>
+
+      <div style="background:#fff;border:1px solid #e8e0d4;border-radius:4px;overflow:hidden;">
+        <div style="background:var(--navy);color:var(--gold);padding:14px 20px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;">📊 Quick Stats</div>
+        <div style="padding:16px 20px;">
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0e8dc;font-size:0.83rem;">
+            <span style="color:var(--muted)">Established</span>
+            <strong style="color:var(--navy)">1984</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0e8dc;font-size:0.83rem;">
+            <span style="color:var(--muted)">Status</span>
+            <strong style="color:var(--navy)">Autonomous</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0e8dc;font-size:0.83rem;">
+            <span style="color:var(--muted)">Accreditation</span>
+            <strong style="color:var(--navy)">NAAC 'A'</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:0.83rem;">
+            <span style="color:var(--muted)">Total Programs</span>
+            <strong style="color:var(--navy)">11+</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div id="section-about" class="page-section">
+  <main style="grid-template-columns:1fr;">
+    <div>
+      <div class="about-section">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">About KDKCE</h2>
+        <p>Karmavir Dadasaheb Kannamwar College of Engineering (KDKCE), established in 1984, is a leading engineering institution located at Great Nag Road, Nandanvan, Nagpur – 440024, Maharashtra. The college is managed by the <strong>Backward Class Youth Relief Committee (BCYRC)</strong>, committed to empowering students from all socioeconomic backgrounds through quality technical education.</p>
+        <p>Affiliated to <strong>Rashtrasant Tukadoji Maharaj Nagpur University</strong> and approved by <strong>AICTE</strong> and the Government of Maharashtra, KDKCE earned autonomous institute status from the academic session 2024–25 — a milestone reflecting its academic rigor and institutional quality.</p>
+        <p>Accredited with <strong>NAAC 'A' Grade</strong> and select programs accredited by <strong>NBA</strong>, the college continues to evolve with programs in emerging fields like Artificial Intelligence & Data Science (launched 2021) alongside its flagship engineering disciplines.</p>
+      </div>
+      <div class="about-section">
+        <span class="section-label">Direction</span>
+        <h2 class="section-title">Vision & Mission</h2>
+        <div style="background:linear-gradient(135deg,var(--deep),var(--blue));padding:28px;border-radius:4px;margin-bottom:20px;">
+          <div style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--light-gold);text-transform:uppercase;margin-bottom:10px;">Vision</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);font-style:italic;">To serve society through quality technical education.</div>
+        </div>
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy);margin-bottom:12px;">Mission</div>
+        <div class="scholarship-list">
+          <div class="sc-item"><div><div class="sc-name">Academic Excellence</div><div class="sc-desc">Achieve academic excellence in engineering and technology.</div></div></div>
+          <div class="sc-item"><div><div class="sc-name">Competent Professionals</div><div class="sc-desc">Develop technically competent and ethically strong professionals.</div></div></div>
+          <div class="sc-item"><div><div class="sc-name">Societal Needs</div><div class="sc-desc">Meet industry and societal needs with sustainable solutions.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════ ACADEMICS ═══════════════ -->
+<div id="section-academics" class="page-section">
+  <main style="grid-template-columns:1fr;">
+    <div>
+      <span class="section-label">Programs Offered</span>
+      <h2 class="section-title">Academic Programs</h2>
+      <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:16px;font-size:1.1rem;">Undergraduate (B.Tech / BCA)</h3>
+      <div style="overflow:auto;margin-bottom:32px;">
+        <table>
+          <thead><tr><th>Program</th><th>Started</th><th>Intake</th></tr></thead>
+          <tbody>
+            <tr><td>Civil Engineering</td><td>1984</td><td>60</td></tr>
+            <tr><td>Mechanical Engineering</td><td>1984</td><td>60</td></tr>
+            <tr><td>Electrical Engineering</td><td>1984</td><td>90</td></tr>
+            <tr><td>Electronics & Telecommunication Engineering</td><td>1999</td><td>90</td></tr>
+            <tr><td>Computer Science & Engineering</td><td>1998</td><td>180</td></tr>
+            <tr><td>Information Technology</td><td>2001</td><td>60</td></tr>
+            <tr><td>Artificial Intelligence & Data Science</td><td>2021</td><td>90</td></tr>
+            <tr><td>BCA</td><td>2024</td><td>120</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.83rem;color:var(--muted);margin-bottom:32px;background:#fdf8f2;padding:12px 16px;border-left:4px solid var(--gold);">Direct Second Year (Lateral Entry): 10% of sanctioned intake + vacant seats.</p>
+
+      <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:16px;font-size:1.1rem;">Postgraduate Programs</h3>
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>Program</th><th>Started</th><th>Intake</th></tr></thead>
+          <tbody>
+            <tr><td>M.Tech Structural Engineering</td><td>2009</td><td>18</td></tr>
+            <tr><td>MBA</td><td>2009</td><td>120</td></tr>
+            <tr><td>MCA</td><td>2023</td><td>120</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.83rem;color:var(--muted);margin-top:12px;">Research centers available in selected departments.</p>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════ DEPARTMENTS ═══════════════ -->
+<div id="section-departments" class="page-section">
+  <main style="grid-template-columns:1fr;">
+    <span class="section-label">Academic Units</span>
+    <h2 class="section-title">Departments</h2>
+    <div class="dept-grid">
+      <div class="dept-card"><div class="dept-name">Civil Engineering</div><div class="dept-since">Est. 1984 · Intake 60</div></div>
+      <div class="dept-card"><div class="dept-name">Mechanical Engineering</div><div class="dept-since">Est. 1984 · Intake 60</div></div>
+      <div class="dept-card"><div class="dept-name">Electrical Engineering</div><div class="dept-since">Est. 1984 · Intake 90</div></div>
+      <div class="dept-card"><div class="dept-name">Electronics & Telecommunication Engineering</div><div class="dept-since">Est. 1999 · Intake 90</div></div>
+      <div class="dept-card"><div class="dept-name">Computer Science & Engineering</div><div class="dept-since">Est. 1998 · Intake 180</div></div>
+      <div class="dept-card"><div class="dept-name">Information Technology</div><div class="dept-since">Est. 2001 · Intake 60</div></div>
+      <div class="dept-card"><div class="dept-name">Artificial Intelligence & Data Science</div><div class="dept-since">Est. 2021 · Intake 90</div></div>
+      <div class="dept-card"><div class="dept-name">Basic Sciences & Humanities</div><div class="dept-since">Foundation Department</div></div>
+      <div class="dept-card"><div class="dept-name">Management Studies (MBA)</div><div class="dept-since">Est. 2009 · Intake 120</div></div>
+      <div class="dept-card"><div class="dept-name">MCA Department</div><div class="dept-since">Est. 2023 · Intake 120</div></div>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════ FACULTY ═══════════════ -->
+<div id="section-faculty" class="page-section">
+  <main style="grid-template-columns:1fr;">
+    <span class="section-label">Our Educators</span>
+    <h2 class="section-title">Faculty Directory (2023–24)</h2>
+    <div style="background:#fdf8f2;padding:14px 20px;border-left:4px solid var(--accent);margin-bottom:24px;font-size:0.85rem;color:var(--muted);">
+      <strong style="color:var(--navy)">Principal:</strong> Dr. Valsson Varghese &nbsp;·&nbsp; <strong style="color:var(--navy)">Vice Principal:</strong> Dr. Avinash M. Badar
+    </div>
+
+    <div id="facultyAccordion"></div>
+  </main>
+</div>
+
+<!-- ═══════════════ PLACEMENTS ═══════════════ -->
+<div id="section-placements" class="page-section">
+  <main style="grid-template-columns:1fr;">
+    <span class="section-label">Career Success</span>
+    <h2 class="section-title">Placement Records</h2>
+    <div style="overflow:auto;margin-bottom:32px;">
+      <table>
+        <thead><tr><th>Year</th><th>Highest Package</th><th>Average Package</th><th>Placement %</th></tr></thead>
+        <tbody>
+          <tr><td>2023</td><td>10 LPA</td><td>~3.3 LPA</td><td>~50–70%</td></tr>
+          <tr><td>2022</td><td>11.5 LPA</td><td>~3.38 LPA</td><td>~60%</td></tr>
+          <tr><td>2021</td><td>12 LPA</td><td>~3.0–3.4 LPA</td><td>~60%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:16px;color:var(--navy);">2022–23 Official Summary</h3>
+    <div class="placement-grid" style="margin-bottom:32px;">
+      <div class="place-stat" style="background:var(--navy);"><div class="val">~705</div><div class="lbl">Students Registered</div></div>
+      <div class="place-stat" style="background:var(--navy);"><div class="val">~410</div><div class="lbl">Offers Made</div></div>
+      <div class="place-stat" style="background:var(--navy);"><div class="val">~70%</div><div class="lbl">Overall Placement</div></div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:16px;color:var(--navy);">Top Recruiters</h3>
+    <div class="recruiter-list">
+      <span class="recruiter-tag" style="background:var(--navy);color:var(--gold);border-color:var(--accent);">TCS</span>
+      <span class="recruiter-tag" style="background:var(--navy);color:var(--gold);border-color:var(--accent);">Amazon</span>
+      <span class="recruiter-tag" style="background:var(--navy);color:var(--gold);border-color:var(--accent);">Accenture</span>
+      <span class="recruiter-tag" style="background:var(--navy);color:var(--gold);border-color:var(--accent);">Honeywell</span>
+      <span class="recruiter-tag" style="background:var(--navy);color:var(--gold);border-color:var(--accent);">Tech Mahindra</span>
+      <span class="recruiter-tag" style="background:var(--navy);color:var(--gold);border-color:var(--accent);">Triveni Turbines</span>
+      <span class="recruiter-tag" style="background:var(--navy);color:var(--gold);border-color:var(--accent);">Dhoot Transmission</span>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════ FEES ═══════════════ -->
+<div id="section-fees" class="page-section">
+  <main style="grid-template-columns:1fr;">
+    <span class="section-label">Academic Year 2025–26</span>
+    <h2 class="section-title">Fee Structure</h2>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:24px;background:#fdf8f2;padding:12px 16px;border-left:4px solid var(--gold);">Fees regulated by Maharashtra Fees Regulating Authority (FRA). Subject to revision. Hostel & mess charges are separate.</p>
+
+    <div class="fee-section">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:16px;color:var(--navy);">B.Tech / Direct Second Year (UG)</h3>
+      <table>
+        <thead><tr><th>Category</th><th>Fee Per Year (INR)</th></tr></thead>
+        <tbody>
+          <tr><td>OPEN</td><td>₹1,23,000</td></tr>
+          <tr><td>OBC / EWS / EBC / SEBC</td><td>₹69,522</td></tr>
+          <tr><td>TFWS (Tuition Fee Waiver Scheme)</td><td>₹16,044</td></tr>
+          <tr><td>VJ / DT / NT / SBC</td><td>₹16,044</td></tr>
+          <tr><td>SC / ST</td><td class="fee-nil">NIL</td></tr>
+          <tr><td>All Girl Students (OBC / EWS / OPEN)</td><td>₹16,044</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fee-section">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:16px;color:var(--navy);">MBA (PG)</h3>
+      <table>
+        <thead><tr><th>Category</th><th>Fee Per Year (INR)</th></tr></thead>
+        <tbody>
+          <tr><td>OPEN</td><td>₹97,500</td></tr>
+          <tr><td>OBC / EWS / EBC / SEBC</td><td>₹55,109</td></tr>
+          <tr><td>TFWS / VJ / DT / NT / SBC</td><td>₹12,717</td></tr>
+          <tr><td>SC / ST</td><td class="fee-nil">NIL</td></tr>
+          <tr><td>All Girl Students (OBC / EWS / OPEN)</td><td>₹12,717</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fee-section">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:16px;color:var(--navy);">M.Tech (PG)</h3>
+      <table>
+        <thead><tr><th>Category</th><th>Fee Per Year (INR)</th></tr></thead>
+        <tbody>
+          <tr><td>OPEN</td><td>₹1,61,000</td></tr>
+          <tr><td>OBC / EWS / EBC / SEBC</td><td>₹90,386</td></tr>
+          <tr><td>VJ / NT</td><td>₹15,000</td></tr>
+          <tr><td>SC / ST</td><td class="fee-nil">NIL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fee-section">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:16px;color:var(--navy);">Hostel & Other Charges</h3>
+      <table>
+        <thead><tr><th>Facility</th><th>Approximate Charges</th></tr></thead>
+        <tbody>
+          <tr><td>Boys Hostel</td><td>₹30,000 / year</td></tr>
+          <tr><td>Girls Hostel</td><td>₹35,000 / year</td></tr>
+          <tr><td>Mess Charges</td><td>~₹2,800 / month</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════ SCHOLARSHIPS ═══════════════ -->
+<div id="section-scholarships" class="page-section">
+  <main style="grid-template-columns:1fr;">
+    <span class="section-label">Financial Support</span>
+    <h2 class="section-title">Scholarships & Financial Aid</h2>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:28px;">KDKCE facilitates Government of Maharashtra scholarships via the <strong>MahaDBT portal</strong>. The following categories are available:</p>
+    <div class="scholarship-list">
+      <div class="sc-item"><div><div class="sc-name">SC / ST Scholarship</div><div class="sc-desc">Tuition fee waiver based on income criteria.</div></div><span class="sc-badge">NIL FEES</span></div>
+      <div class="sc-item"><div><div class="sc-name">OBC / VJ / NT / SBC</div><div class="sc-desc">50% to 100% tuition fee concession based on income slab.</div></div><span class="sc-badge">50–100%</span></div>
+      <div class="sc-item"><div><div class="sc-name">EBC (Economically Backward Class)</div><div class="sc-desc">Fee concessions for eligible EBC students.</div></div><span class="sc-badge">CONCESSION</span></div>
+      <div class="sc-item"><div><div class="sc-name">Minority Scholarship</div><div class="sc-desc">For Muslim, Sikh, Christian, Jain, Parsi, Buddhist students. Income criteria generally below ₹6 lakh.</div></div><span class="sc-badge">&lt;₹6L</span></div>
+      <div class="sc-item"><div><div class="sc-name">TFWS (Tuition Fee Waiver Scheme)</div><div class="sc-desc">For meritorious students. Income below ₹8 lakh. Tuition fee fully waived; development fees may apply.</div></div><span class="sc-badge">FULL WAIVER</span></div>
+      <div class="sc-item"><div><div class="sc-name">Bhausaheb Mulak Scholarship</div><div class="sc-desc">Available through trust sources for eligible students.</div></div><span class="sc-badge">TRUST</span></div>
+    </div>
+    <div style="background:#fdf8f2;border:1px solid #e8e0d4;padding:16px 20px;margin-top:16px;font-size:0.85rem;color:var(--muted);">
+      <strong style="color:var(--navy)">Note:</strong> Open category students typically do not receive direct fee waivers unless under TFWS or specific income-based schemes. Applications are processed through the <strong>MahaDBT portal</strong>.
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════ FACILITIES ═══════════════ -->
+<div id="section-facilities" class="page-section">
+  <main style="grid-template-columns:1fr;">
+    <span class="section-label">Campus Life</span>
+    <h2 class="section-title">Facilities & Infrastructure</h2>
+    <div class="dept-grid">
+      <div class="dept-card"><div class="dept-name">🎯 Training & Placement Cell</div></div>
+      <div class="dept-card"><div class="dept-name">🔬 Research Projects & Grants</div></div>
+      <div class="dept-card"><div class="dept-name">📋 NAAC & IQAC Documentation</div></div>
+      <div class="dept-card"><div class="dept-name">🛡️ Anti-Ragging Committee</div></div>
+      <div class="dept-card"><div class="dept-name">📢 Grievance Redressal Cell</div></div>
+      <div class="dept-card"><div class="dept-name">🎓 Student Council</div></div>
+      <div class="dept-card"><div class="dept-name">⚽ Sports Activities</div></div>
+      <div class="dept-card"><div class="dept-name">💻 LMS (Learning Management System)</div></div>
+      <div class="dept-card"><div class="dept-name">📅 Academic Calendar</div></div>
+      <div class="dept-card"><div class="dept-name">🌿 Human Values & Green Initiatives</div></div>
+      <div class="dept-card"><div class="dept-name">🏗️ Infrastructure & Maintenance</div></div>
+      <div class="dept-card"><div class="dept-name">🌐 Green Tech & Smart Cities Conferences</div></div>
+    </div>
+    <div style="background:var(--navy);padding:24px;border-radius:4px;margin-top:8px;">
+      <div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:1.1rem;margin-bottom:12px;">SPARK – Annual Technical & Cultural Fest</div>
+      <p style="color:#8aa0c0;font-size:0.85rem;line-height:1.7;">SPARK is KDKCE's flagship technical and cultural event bringing together students, industry professionals, and innovators. It features hackathons, project expos, cultural performances, and guest lectures.</p>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<div id="section-contact" class="page-section">
+  <main style="grid-template-columns:1fr 1fr;gap:32px;">
+    <div>
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="about-section">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">📍</div>
+            <div><strong style="color:var(--navy);">Address</strong><br><span style="color:var(--muted);font-size:0.88rem;">Great Nag Road, Nandanvan,<br>Nagpur – 440024, Maharashtra, India</span></div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">📞</div>
+            <div><strong style="color:var(--navy);">Phone</strong><br><a href="tel:07122711400" style="color:var(--accent);font-size:0.88rem;">0712-2711400</a></div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🌐</div>
+            <div><strong style="color:var(--navy);">Website</strong><br><a href="https://kdkce.edu.in" target="_blank" style="color:var(--accent);font-size:0.88rem;">kdkce.edu.in</a></div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">👤</div>
+            <div><strong style="color:var(--navy);">Principal</strong><br><span style="color:var(--muted);font-size:0.88rem;">Dr. Valsson Varghese</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="section-label">Location</span>
+      <h2 class="section-title">Find Us</h2>
+      <div style="background:var(--navy);padding:24px;border-radius:4px;height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+        <div style="font-size:2rem;">🗺️</div>
+        <div style="color:#8aa0c0;text-align:center;font-size:0.88rem;">Great Nag Road, Nandanvan<br>Nagpur – 440024</div>
+        <a href="https://maps.google.com?q=KDK+College+of+Engineering+Nagpur" target="_blank" class="btn-primary" style="font-size:0.8rem;">Open in Google Maps</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div class="logo-circle" style="width:48px;height:48px;font-size:1rem;">KDK</div>
+        <div>
+          <div style="color:var(--white);font-family:'Playfair Display',serif;font-weight:700;">KDKCE Nagpur</div>
+          <div style="font-size:0.72rem;color:#5a7090;">Est. 1984 · Autonomous Institute</div>
+        </div>
+      </div>
+      <p>Karmavir Dadasaheb Kannamwar College of Engineering, Nagpur. Managed by BCYRC. NAAC 'A' Grade accredited.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a onclick="showSection('about', document.querySelector('nav a:nth-child(2)'))">About</a>
+      <a onclick="showSection('academics', document.querySelector('nav a:nth-child(3)'))">Programs</a>
+      <a onclick="showSection('placements', document.querySelector('nav a:nth-child(6)'))">Placements</a>
+      <a onclick="showSection('fees', document.querySelector('nav a:nth-child(7)'))">Fees</a>
+      <a onclick="showSection('scholarships', document.querySelector('nav a:nth-child(8)'))">Scholarships</a>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <a>B.Tech CSE</a>
+      <a>B.Tech AI & DS</a>
+      <a>B.Tech E&TC</a>
+      <a>MBA</a>
+      <a>M.Tech</a>
+      <a>MCA</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a>Great Nag Road, Nandanvan</a>
+      <a>Nagpur – 440024</a>
+      <a href="tel:07122711400">0712-2711400</a>
+      <a href="https://kdkce.edu.in" target="_blank">kdkce.edu.in</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copy">© 2025 KDKCE Nagpur. All Rights Reserved.</div>
+    <div style="color:#5a7090;font-size:0.75rem;">Managed by BCYRC · Affiliated to RTMNU · NAAC 'A'</div>
+  </div>
+</footer>
+
+<!-- ─── CHATBOT ─── -->
+<button class="chat-fab" onclick="toggleChat()" id="chatFab">
+  💬
+  <span class="chat-badge" id="chatBadge">1</span>
+</button>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">K</div>
+    <div class="chat-header-text">
+      <h3>KDK Assistant</h3>
+      <p>KDKCE Info Bot · Always here</p>
+    </div>
+    <div class="online-dot"></div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">
+      👋 Hello! I'm the <strong>KDKCE Assistant</strong>.<br><br>
+      I can help you with information about admissions, fees, programs, faculty, placements, and scholarships. How can I help you today?
+    </div>
+  </div>
+
+  <div class="quick-chips" id="quickChips">
+    <span class="chip" onclick="sendChip('Fee structure')">Fee Structure</span>
+    <span class="chip" onclick="sendChip('Admission process')">Admissions</span>
+    <span class="chip" onclick="sendChip('Scholarships available')">Scholarships</span>
+    <span class="chip" onclick="sendChip('Placement statistics')">Placements</span>
+    <span class="chip" onclick="sendChip('Programs offered')">Programs</span>
+  </div>
+
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Ask anything about KDKCE..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="chat-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+// ── SLIDER ──
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+function goSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+setInterval(() => goSlide((currentSlide + 1) % slides.length), 5000);
+
+// ── NAVIGATION ──
+function showSection(id, el) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('visible'));
+  document.getElementById('section-' + id).classList.add('visible');
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── FACULTY ACCORDION ──
+const facultyData = {
+  'Civil Engineering': ['Dr. Valsson Varghese (Principal)','Dr. Avinash Manohar Badar (VP)','Dr. Swapneel Rameshrao Satone (HOD)','Dr. Devendra Pratap Singh','Dr. Pallavi Udaysingh Bisen','Dr. Vinayak D. Vaidya','Dr. Ashay Devidas Shende','Mr. Devendra S. Padole','Dr. Balbir Singh Jarnail Singh Ruprai','Mr. Mahendra Narayan Umare','Mr. Dhananjay Bhaurao Awachat','Mr. Anshul Ramesh Nikhade','Mr. Umesh Wamanrao Pande','Mrs. Suchita Vivek Chilmulwar','Mrs. Priti Raju Daware'],
+  'Computer Science & Engineering': ['Dr. Ajay Amarprasad Jaiswal','Dr. Sanjay Madhukar Malode','Annaji M. Kuthe','Mrs. Kamal Sushil Chandwani','Mrs. Vaishali Rajesh Surjuse','Dr. Anup Dnyaneshwar Bhange','Mr. Abhishek Pramodrao Nachankar','Mr. Shailesh Ashok Kurzadkar','Mrs. Prajakta Abhijit Kuchewar'],
+  'Mechanical Engineering': ['Dr. Atul Chandrakant Waghmare (HOD)','Dr. Sanjay Rambhauji Ikhar','Mr. Vedanand N. Mujbaile','Mr. Arvind Narayan Madne','Dr. Pundlik Gadiji Mehar','Dr. Pankaj Ramesh Gajbhiye','Dr. Abhinav Pandurang Ninawe','Mr. Vikrant Dhondbaji Dhopte','Mr. Vivek Bechuramji Vaidya','Mrs. Sushama Sanjay Nandanwar','Mr. Mayur Sunil Shelke','Dr. Rajesh H. Parikh','Mrs. Sneha Gajanan Gawande'],
+  'Electrical Engineering': ['Dr. Girdharilal H. Agrawal','Abhay M. Halmare','Kirti M. Dhenge'],
+  'Electronics & Telecommunication': ['Dr. P. D. Khandait (HOD)','Vijay V. Chakole','Dr. Jyotsna S. Gawai','Dr. Rahul A. Burange','Shishir A. Bagal','Rajendra B. Khule','Vivek N. Mahawadiwar','Dr. Pankaj M. Shende','Mr. Kartik Kailashchandra Ingole'],
+  'AI & Data Science': ['Anand Nandkishor Gupta','Mrs. Minal D. Choudhari'],
+  'Information Technology': ['Sunanda P. Khandait','Yogeshri D. Choudhari','Harish V. Gorewar'],
+  'Basic Sciences & Humanities': ['Dr. Sangeeta P. Wankhede','Dr. Anoop Prabhakar Fartode','Dr. Kavita Bhalchandra Bajpai','Dr. Archana Mahavir Ramteke','Dr. Tushar Ramdasji Shelke','Dr. Kailash Anandrao Gedekar','Dr. Dipali Swapneel Satone','Dr. Ashok Ramchandra Dhoble','Mrs. Venus V. Bower','Mrs. Aditi Laxmikant Tulankar','Ms. Bharti Dnyaneshwarrao Tatte'],
+  'MBA Department': ['Ms. Rutuja S. Budhe (HOD)','Mr. Tilak Sahu','Mr. Anurag R. Awadhiya','Ms. Shriya Badar','Mrs. Utkarsha S. Bhoyar','Ms. Rupali Padole'],
+};
+
+const accDiv = document.getElementById('facultyAccordion');
+Object.entries(facultyData).forEach(([dept, members]) => {
+  const div = document.createElement('div');
+  div.style.cssText = 'margin-bottom:12px;border:1px solid #e8e0d4;border-radius:2px;overflow:hidden;';
+  div.innerHTML = `
+    <div onclick="toggleAccordion(this)" style="background:var(--navy);color:var(--gold);padding:14px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;">
+      <span>${dept}</span>
+      <span style="font-size:0.75rem;color:#8aa0c0;">${members.length} Faculty ▾</span>
+    </div>
+    <div style="display:none;padding:16px 20px;background:#fff;">
+      ${members.map(m => `<div style="padding:7px 0;border-bottom:1px solid #f5ede0;font-size:0.85rem;color:var(--text);">👤 ${m}</div>`).join('')}
+    </div>`;
+  accDiv.appendChild(div);
+});
+
+function toggleAccordion(el) {
+  const body = el.nextElementSibling;
+  body.style.display = body.style.display === 'none' ? 'block' : 'none';
+}
+
+// ── CHAT ──
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+  document.getElementById('chatFab').innerHTML = chatOpen ? '✕' : '💬';
+  document.getElementById('chatBadge').style.display = 'none';
+  if (chatOpen) document.getElementById('chatInput').focus();
+}
+
+function sendChip(text) {
+  document.getElementById('chatInput').value = text;
+  sendMessage();
+}
+
+function addMsg(text, type) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  div.innerHTML = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'typing';
+  div.id = 'typingIndicator';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function hideTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+function getBotReply(q) {
+  const query = q.toLowerCase();
+
+  // Fee structure
+  if (query.match(/fee|fees|cost|tuition|payment|charge/)) {
+    if (query.match(/mba/)) return `<strong>MBA Fee Structure (2025–26):</strong><ul><li>OPEN: ₹97,500/year</li><li>OBC/EWS/EBC/SEBC: ₹55,109/year</li><li>TFWS/VJ/NT/SBC: ₹12,717/year</li><li>SC/ST: <strong>NIL</strong></li><li>Girl Students (OBC/EWS/OPEN): ₹12,717/year</li></ul>Total MBA (2 years) ≈ ₹1,95,000 (OPEN).`;
+    if (query.match(/mtech|m\.tech/)) return `<strong>M.Tech Fee (2025–26):</strong><ul><li>OPEN: ₹1,61,000/year</li><li>OBC/EWS/EBC/SEBC: ₹90,386/year</li><li>VJ/NT: ₹15,000/year</li><li>SC/ST: <strong>NIL</strong></li></ul>`;
+    if (query.match(/hostel/)) return `<strong>Hostel Charges:</strong><ul><li>Boys Hostel: ₹30,000/year</li><li>Girls Hostel: ₹35,000/year</li><li>Mess Charges: ~₹2,800/month</li></ul>Subject to revision at admission time.`;
+    return `<strong>B.Tech Fee Structure (2025–26):</strong><ul><li>OPEN: ₹1,23,000/year</li><li>OBC/EWS/EBC/SEBC: ₹69,522/year</li><li>TFWS: ₹16,044/year</li><li>VJ/DT/NT/SBC: ₹16,044/year</li><li>SC/ST: <strong>NIL</strong></li><li>All Girl Students (OBC/EWS/OPEN): ₹16,044/year</li></ul>Total B.Tech (4 years, OPEN) ≈ ₹4,92,000. Ask me about MBA, M.Tech, or hostel fees too!`;
+  }
+
+  // Scholarships
+  if (query.match(/scholarship|schol|financial|waiver|tfws|mahadbt|obc|sc st|free/)) {
+    return `<strong>Scholarships at KDKCE:</strong><ul><li><strong>SC/ST:</strong> Nil tuition fees</li><li><strong>OBC/VJ/NT/SBC:</strong> 50–100% concession</li><li><strong>EBC:</strong> Fee concessions available</li><li><strong>Minority</strong> (Muslim, Sikh, Christian etc.): Income &lt; ₹6 lakh</li><li><strong>TFWS:</strong> Full tuition waiver, income &lt; ₹8 lakh</li><li><strong>Bhausaheb Mulak:</strong> Through trust sources</li></ul>Apply via <strong>MahaDBT Portal</strong>. Open category students need TFWS or income-based eligibility.`;
+  }
+
+  // Programs / courses
+  if (query.match(/program|course|branch|stream|btech|b\.tech|bca|mca|mba|mtech|degree|admit|admission|department/)) {
+    if (query.match(/pg|postgrad|mtech|mca|mba/)) return `<strong>PG Programs at KDKCE:</strong><ul><li>M.Tech Structural Engineering (2009, intake 18)</li><li>MBA (2009, intake 120)</li><li>MCA (2023, intake 120)</li></ul>Research centers available in select departments.`;
+    return `<strong>UG Programs at KDKCE:</strong><ul><li>Civil Engg – Intake 60 (1984)</li><li>Mechanical Engg – Intake 60 (1984)</li><li>Electrical Engg – Intake 90 (1984)</li><li>E&TC Engg – Intake 90 (1999)</li><li>CSE – Intake 180 (1998)</li><li>IT – Intake 60 (2001)</li><li>AI & Data Science – Intake 90 (2021)</li><li>BCA – Intake 120 (2024)</li></ul>Also offers MBA, M.Tech, MCA at PG level. Lateral entry available (10% + vacant seats).`;
+  }
+
+  // Placements
+  if (query.match(/placement|package|salary|recruiter|job|career|lpa|offer/)) {
+    return `<strong>Placement Highlights:</strong><ul><li>2023: Highest 10 LPA, Avg ~3.3 LPA, ~50–70% placed</li><li>2022: Highest 11.5 LPA, Avg ~3.38 LPA, ~60%</li><li>2021: Highest 12 LPA, Avg ~3.0–3.4 LPA, ~60%</li></ul><strong>2022–23:</strong> ~705 registered, ~410 offers, ~70% placed.<br><br><strong>Top Recruiters:</strong> TCS, Amazon, Accenture, Honeywell, Tech Mahindra, Triveni Turbines, Dhoot Transmission.`;
+  }
+
+  // Faculty / principal
+  if (query.match(/faculty|professor|teacher|principal|staff|hod|department head/)) {
+    if (query.match(/principal/)) return `The current <strong>Principal</strong> of KDKCE is <strong>Dr. Valsson Varghese</strong>. The Vice Principal is <strong>Dr. Avinash M. Badar</strong>.`;
+    if (query.match(/cse|computer/)) return `<strong>CSE Faculty:</strong> Dr. Ajay Amarprasad Jaiswal(HOD), Dr. Sanjay Madhukar Malode, Annaji M. Kuthe, Mrs. Kamal Sushil Chandwani, Mrs. Vaishali Rajesh Surjuse, Dr. Anup Dnyaneshwar Bhange, and more.`;
+    if (query.match(/mech/)) return `<strong>Mechanical Dept HOD:</strong> Dr. Atul Chandrakant Waghmare. Faculty includes Dr. Sanjay Rambhauji Ikhar, Dr. Punklik Gadiji Mehar, Dr. Pankaj Ramesh Gajbhiye, and others.`;
+    if (query.match(/civil/)) return `<strong>Civil Dept HOD:</strong> Dr. Swapneel Rameshrao Satone. Faculty includes Dr. Devendra Pratap Singh, Dr. Pallavi Udaysingh Bisen, Dr. Vinayak D. Vaidya, and others.`;
+    if (query.match(/etc|e&tc|electronics|telecom/)) return `<strong>E&TC HOD:</strong> Dr. P. D. Khandait. Faculty: Vijay V. Chakole, Dr. Jyotsna S. Gawai, Dr. Rahul A. Burange, Shishir A. Bagal, and others.`;
+    if (query.match(/mba|management/)) return `<strong>MBA HOD:</strong> Ms. Rutuja S. Budhe. Faculty: Mr. Tilak Sahu, Mr. Anurag R. Awadhiya, Ms. Shriya Badar, Mrs. Utkarsha S. Bhoyar, Ms. Rupali Padole.`;
+     if (query.match(/ai|ai faculty/)) return `<strong>AI HOD:</strong> Dr. Sanjay M. Malode. Faculty: Mr. Anand Gupta, Mrs.Minal Choudhari.`;
+    return `KDKCE has <strong>70+ faculty members</strong> across all departments. Current Principal: <strong>Dr. Valsson Varghese</strong>, Vice Principal: <strong>Dr. Avinash M. Badar</strong>. Ask me about a specific department for details!`;
+  }
+
+  // About / general
+  if (query.match(/about|established|founded|history|naac|autonomous|affil|university/)) {
+    return `<strong>About KDKCE:</strong><br>Established in <strong>1984</strong>, KDKCE is located at Great Nag Road, Nandanvan, Nagpur – 440024. Managed by <strong>BCYRC</strong>. Affiliated to <strong>RTMNU</strong>.<br><br>✅ NAAC 'A' Grade<br>✅ NBA Accredited Programs<br>✅ Autonomous from 2024–25<br>✅ AICTE & Govt. of Maharashtra Approved<br>✅ 70+ Faculty | 8+ UG Programs`;
+  }
+
+  // Contact / address / location
+  if (query.match(/contact|address|location|phone|email|website|reach|where/)) {
+    return `<strong>KDKCE Contact:</strong><ul><li>📍 Great Nag Road, Nandanvan, Nagpur – 440024</li><li>📞 0712-2711400</li><li>🌐 kdkce.edu.in</li><li>👤 Principal: Dr. Valsson Varghese</li></ul>`;
+  }
+
+  // Hostel
+  if (query.match(/hostel|accommodation|stay|live/)) {
+    return `<strong>Hostel Facilities:</strong><ul><li>Boys Hostel: ~₹30,000/year</li><li>Girls Hostel: ~₹35,000/year</li><li>Mess Charges: ~₹2,800/month</li></ul>Subject to revision. Contact college for current availability.`;
+  }
+
+  // Vision / mission
+  if (query.match(/vision|mission|goal|aim/)) {
+    return `<strong>Vision:</strong> To serve society through quality technical education.<br><br><strong>Mission:</strong><ul><li>Achieve academic excellence in engineering & technology</li><li>Develop technically competent and ethically strong professionals</li><li>Meet industry and societal needs with sustainable solutions</li></ul>`;
+  }
+
+  // Lateral entry
+  if (query.match(/lateral|direct second year|dsy/)) {
+    return `KDKCE offers <strong>Direct Second Year (Lateral Entry)</strong> admissions for eligible diploma/B.Sc. graduates. Intake is 10% of sanctioned intake + any vacant seats. Fees are similar to regular B.Tech (category-wise). For exact admission dates, check the official website or contact the college.`;
+  }
+
+  // SPARK / events
+  if (query.match(/spark|fest|event|cultural|technical/)) {
+    return `<strong>SPARK</strong> is KDKCE's flagship <strong>Annual Technical & Cultural Fest</strong>. It features hackathons, project expos, cultural performances, and industry guest lectures. The event brings together students and professionals from across the region.`;
+  }
+
+  // Research
+  if (query.match(/research|phd|grant/)) {
+    return `KDKCE has <strong>research centers</strong> in selected departments and supports research projects & grants. Faculty are actively involved in funded research. For specific research opportunities, contact individual departments.`;
+  }
+
+  // Default
+  return `I can help you with information about:<br><br>💰 <strong>Fees</strong> – Fee structure by category<br>🎓 <strong>Programs</strong> – UG, PG, BCA, MCA<br>🏆 <strong>Placements</strong> – Package stats & recruiters<br>💡 <strong>Scholarships</strong> – SC/ST, TFWS, OBC, Minority<br>👩‍🏫 <strong>Faculty</strong> – Department-wise faculty<br>📞 <strong>Contact</strong> – Address & phone<br><br>Try asking something like: <em>"What is the fee for CSE?"</em> or <em>"What scholarships are available?"</em>`;
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  addMsg(text, 'user');
+  input.value = '';
+  document.getElementById('quickChips').style.display = 'none';
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    addMsg(getBotReply(text), 'bot');
+  }, 900 + Math.random() * 600);
+}
+</script>
+</body>
+</html>
